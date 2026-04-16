@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════════════════════
+# MICA Motor - Dependências Pinadas
+# Atualizar com: pip list --outdated
+# ═══════════════════════════════════════════════════════
+
+# Análise Linguística
+lexical-diversity==0.1.1
+textblob==0.18.0
+nltk==3.8.1
+
+# Processamento de PDFs
+pymupdf==1.24.1
+pypdf==4.0.1
+
+# Estatística & Dados
+scipy==1.12.0
+pandas==2.2.0
+numpy==1.24.4
+
+# Visualização
+matplotlib==3.8.3
+seaborn==0.13.1
+
+# Utilitários
+tqdm==4.66.2
+scikit-learn==1.4.1
+
+# Web Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# API Groq (gratuita)
+groq==0.14.1
+
+# Processamento de documentos
+python-docx==1.0.2
+
+# Utilidades
+python-dotenv==1.0.0
+requests==2.31.0

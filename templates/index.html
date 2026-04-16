@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MICA Classificador — Detecção de Origem de Texto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Grid animado de fundo -->
+    <div class="grid-background"></div>
+    <div class="scan-effect"></div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">MICA</h1>
+                <p class="subtitle">Mapeamento de Indicadores de Contaminação em Acervos</p>
+                <div class="status-bar">
+                    <span class="status-dot active"></span>
+                    <span id="api-status">API: Verificando...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- TAB NAVIGATION -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="upload">📤 Upload Documentos</button>
+                <button class="tab-btn" data-tab="direct">✏️ Texto Direto</button>
+                <button class="tab-btn" data-tab="batch">📊 Análise em Lote</button>
+                <button class="tab-btn" data-tab="results">📈 Histórico</button>
+            </div>
+
+            <!-- TAB 1: UPLOAD DOCUMENTOS -->
+            <div id="tab-upload" class="tab-content active">
+                <section class="panel">
+                    <h2>Upload de Documentos</h2>
+                    <p class="section-desc">Carregue múltiplos PDFs, DOCX ou TXT para análise automática</p>
+
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">Clique ou arraste arquivos aqui</p>
+                        <p class="upload-hint">Suportados: PDF, DOCX, TXT (max 500 MB)</p>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.docx,.txt,.doc" hidden>
+                    </div>
+
+                    <div id="fileList" class="file-list"></div>
+
+                    <button id="analyzeBtn" class="btn btn-primary" disabled>
+                        <span>🔍 Analisar Documentos</span>
+                        <span id="fileBadge" class="badge">0</span>
+                    </button>
+                </section>
+
+                <section id="resultsSection" class="panel" style="display: none;">
+                    <h2>Resultados da Análise</h2>
+                    <div id="resultsList" class="results-list"></div>
+                </section>
+            </div>
+
+            <!-- TAB 2: TEXTO DIRETO -->
+            <div id="tab-direct" class="tab-content">
+                <section class="panel">
+                    <h2>Análise de Texto Direto</h2>
+                    <p class="section-desc">Cole ou digite um texto para análise imediata</p>
+
+                    <textarea id="directText" class="textarea" placeholder="Cole seu texto aqui (mínimo 50 caracteres)..." rows="8"></textarea>
+
+                    <div class="char-count">
+                        <span id="charCount">0</span> / <span>50+</span> caracteres
+                    </div>
+
+                    <button id="analyzeDirectBtn" class="btn btn-primary" disabled>
+                        🔍 Analisar Texto
+                    </button>
+
+                    <div id="directResult" class="result-card" style="display: none;"></div>
+                </section>
+            </div>
+
+            <!-- TAB 3: ANÁLISE EM LOTE -->
+            <div id="tab-batch" class="tab-content">
+                <section class="panel">
+                    <h2>Análise em Lote</h2>
+                    <p class="section-desc">Analise múltiplos textos de uma vez (um por linha)</p>
+
+                    <textarea id="batchTexts" class="textarea" placeholder="Texto 1...
+
+Texto 2...
+
+Texto 3..." rows="10"></textarea>
+
+                    <button id="analyzeBatchBtn" class="btn btn-primary">
+                        📊 Analisar Lote
+                    </button>
+
+                    <div id="batchResults" class="batch-results" style="display: none;"></div>
+                </section>
+            </div>
+
+            <!-- TAB 4: HISTÓRICO -->
+            <div id="tab-results" class="tab-content">
+                <section class="panel">
+                    <h2>Histórico de Análises</h2>
+                    <p class="section-desc">Últimas análises realizadas</p>
+
+                    <div id="historicalResults" class="historical-list">
+                        <p style="text-align: center; color: #666;">Nenhuma análise realizada ainda</p>
+                    </div>
+
+                    <button id="clearHistoryBtn" class="btn btn-secondary">
+                        🗑️ Limpar Histórico
+                    </button>
+                </section>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>MICA Classificador — Detecção Forense de Origen de Texto</p>
+            <p class="footer-meta">Alimentado por Claude AI | Análise Linguística Avançada</p>
+        </footer>
+    </div>
+
+    <!-- MODAL DE PROGRESSO -->
+    <div id="progressModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <p id="progressText">Processando...</p>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressDetail" class="progress-detail"></p>
+        </div>
+    </div>
+
+    <!-- MODAL DE RESULTADO DETALHADO -->
+    <div id="detailModal" class="modal" style="display: none;">
+        <div class="modal-content large">
+            <button class="modal-close">&times;</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
