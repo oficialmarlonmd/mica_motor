@@ -1,3 +1,73 @@
+"""
+setup.py - Configuration for Python packaging
+
+For development installation:
+    pip install -e .
+
+For development with extras:
+    pip install -e ".[dev]"
+"""
+
+from setuptools import setup, find_packages
+from pathlib import Path
+
+# Read long description from README
+this_directory = Path(__file__).parent
+long_description = (this_directory / "docs" / "README.md").read_text(encoding="utf-8")
+
+setup(
+    name="mica-motor",
+    version="0.2.0",
+    description="MICA Motor - Texto Origin Analysis (HUMANO/IA/HÍBRIDO Classification)",
+    long_description=long_description,
+    long_description_content_type="text/markdown",
+    author="MICA Research Team",
+    license="MIT",
+    package_dir={"": "src"},
+    packages=find_packages(where="src"),
+    python_requires=">=3.8",
+    install_requires=[
+        "Flask>=2.0.0",
+        "python-dotenv>=0.19.0",
+        "pandas>=1.3.0",
+        "numpy>=1.21.0",
+        "scikit-learn>=0.24.0",
+        "PyPDF2>=2.0.0",
+        "groq>=0.4.0",
+        "requests>=2.25.0",
+    ],
+    extras_require={
+        "dev": [
+            "pytest>=6.0",
+            "pytest-cov>=2.0",
+            "black>=21.0",
+            "flake8>=3.9",
+            "isort>=5.0",
+            "mypy>=0.900",
+        ],
+    },
+    entry_points={
+        "console_scripts": [
+            "mica-web=scripts.app:main",
+            "mica-analyze=scripts.run_full_analysis:main",
+        ],
+    },
+    classifiers=[
+        "Development Status :: 3 - Alpha",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+    ],
+    project_urls={
+        "Documentation": "https://github.com/mica-project/mica-motor/docs",
+        "Source": "https://github.com/mica-project/mica-motor",
+        "Issues": "https://github.com/mica-project/mica-motor/issues",
+    },
+)
 #!/usr/bin/env python3
 """
 setup.py — Script de configuração inicial do MICA Classificador

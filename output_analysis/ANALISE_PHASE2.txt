@@ -1,0 +1,52 @@
+======================================================================
+FASE 2: ANÁLISE ESTATÍSTICA E IDENTIFICAÇÃO DE PADRÕES
+======================================================================
+
+1. ESTATÍSTICAS DESCRITIVAS POR CORPUS
+----------------------------------------------------------------------
+
+Corpus A: 50 documentos
+  MTLD (média ± std):         57.14 ± 15.81
+  Flesch-Kincaid Grade:      13.69 ± 2.36
+  Sentença (média):          25.06 palavras
+  Conectivos/100w:           0.11
+  Subjetividade (média):     0.432
+  TTR (média):               0.198
+
+Corpus B: 50 documentos
+  MTLD (média ± std):         64.67 ± 21.09
+  Flesch-Kincaid Grade:      14.15 ± 1.80
+  Sentença (média):          23.40 palavras
+  Conectivos/100w:           0.10
+  Subjetividade (média):     0.432
+  TTR (média):               0.195
+
+Corpus C: 50 documentos
+  MTLD (média ± std):         108.32 ± 4.17
+  Flesch-Kincaid Grade:      20.15 ± 0.19
+  Sentença (média):          24.24 palavras
+  Conectivos/100w:           0.05
+  Subjetividade (média):     0.388
+  TTR (média):               0.389
+
+
+2. TESTES ESTATÍSTICOS
+----------------------------------------------------------------------
+
+Kruskal-Wallis H-test (A vs B vs C):
+  mtld                          : H= 89.966, p=0.0000 ✓ SIGNIFICATIVO
+  flesch_kincaid_grade          : H= 95.775, p=0.0000 ✓ SIGNIFICATIVO
+  flesch_reading_ease           : H=103.432, p=0.0000 ✓ SIGNIFICATIVO
+  avg_sentence_len              : H=  9.369, p=0.0092 ✓ SIGNIFICATIVO
+  avg_paragraph_len             : H= 61.638, p=0.0000 ✓ SIGNIFICATIVO
+  connective_density            : H= 61.825, p=0.0000 ✓ SIGNIFICATIVO
+  sentiment_polarity            : H=  0.660, p=0.7188   não signif.
+  sentiment_subjectivity        : H= 26.097, p=0.0000 ✓ SIGNIFICATIVO
+  type_token_ratio              : H= 99.582, p=0.0000 ✓ SIGNIFICATIVO
+  word_count                    : H= 93.457, p=0.0000 ✓ SIGNIFICATIVO
+  sentence_count                : H= 93.974, p=0.0000 ✓ SIGNIFICATIVO
+
+
+3. ANÁLISE DE INCONSISTÊNCIA INTERNA
+----------------------------------------------------------------------
+Documentos analisados com Sliding Windows: 150
